@@ -14,7 +14,7 @@ Any charge of the account can be queried: PIX created by the API, and PIX, bolet
 
 ## Authentication
 
-Same credentials as the other v2 endpoints: token (`tsid` or the `Authorization: Bearer` header) or HTTP Basic. See [Authentication](../authentication.md).
+Same credentials as the other v2 endpoints: token (`tsid` or the `Authorization: Bearer` header); HTTP Basic is deprecated and ends on 2026-12-29. See [Authentication](../authentication.md).
 
 ## Request
 

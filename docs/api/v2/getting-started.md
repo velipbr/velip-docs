@@ -36,12 +36,7 @@ curl -X POST 'https://<base>/api/v2/MakeSMS.php' \
   }'
 ```
 
-```bash curl (HTTP Basic)
-curl -X POST 'https://<base>/api/v2/MakeSMS.php' \
-  -u "username:password" \
-  -d 'dest=5511999999999' \
-  -d 'message=Hello from Velip'
-```
+Username and password (HTTP Basic) are deprecated and end on 2026-12-29: use a token. See [Authentication](authentication.md#2-http-basic-deprecated).
 ## Response format
 
 Successful calls return HTTP `200` with this shape:

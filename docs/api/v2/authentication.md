@@ -2,7 +2,7 @@
 
 *Tokens (tsid), HTTP Basic, IP allowlists, and brute-force protection.*
 
-The Velip Public API v2 supports three authentication modes. Most integrations use **token authentication** (`tsid`) for production, with HTTP Basic reserved for first-time token issuance.
+The Velip Public API v2 supports token authentication (`tsid`) for all integrations. HTTP Basic (username and password) is deprecated and ends on **2026-12-29**.
 
 ## 1. Token (`tsid`) — recommended
 
@@ -28,14 +28,13 @@ The server checks the token against `cd_psid` and resolves the active customer (
 > Permanent API tokens are 30 characters long. The first 10 characters are used as the token identifier in logs and rate-limit accounting. (The former 20-character session tokens issued by `GetUserID` were retired in 2026-08.)
 
 
-## 2. HTTP Basic
+## 2. HTTP Basic (deprecated)
 
-Used to authenticate by `username` / `password` directly — for example to validate credentials via [`GetUserID`](auth-token/GetUserID.md). For production traffic, prefer token authentication.
+Username and password (HTTP Basic) work only for accounts where Velip enabled this mode, and the password is the same one used to sign in to the portal. It ends on **2026-12-29**: from that day every request with username and password gets `143`. [`GetUserID`](auth-token/GetUserID.md) already does not accept it.
 
-```bash
-curl -X POST 'https://<base>/api/v2/GetUserID.php' \
-  -u "username:password"
-```
+Move your integration to a token (section 1) before 2026-12-29: create the token in the portal and send it as `tsid` or in the `Authorization: Bearer` header, in place of the username and password.
+
+When HTTP Basic is refused, the answer is `140` whether or not the password was right: wrong password, inactive account or user, API disabled, or HTTP Basic not enabled for the account all look the same.
 
 ## 3. SID (session)
 
@@ -81,9 +80,12 @@ See [Error codes](errors.md) for the full table. The most common ones in this co
 | `100` | `fail authentication` — token invalid, account inactive, or required parameters missing. |
 | `102` | `SID not found` — `sid`/`tsid` does not exist or expired. |
 | `114` | `Token not allowed for REST API` — the token was created for the MCP Server (manual MCP token or OAuth connector) and only works through it. Use a regular API token for direct calls. |
+| `106` | IP not authorized: not on the account's IP allowlist. |
 | `130` | No username or password supplied. |
 | `131` | Too many attempts from this IP (temporary). |
 | `132` | Too many attempts for this user (temporary). |
-| `140` | Username or password invalid. |
+| `140` | Username or password invalid, or HTTP Basic not accepted for this account. |
+| `142` | API access is not enabled for this account. |
+| `143` | HTTP Basic is no longer accepted (from 2026-12-29; `GetUserID` already). Use a token. |
 | `198` | All tokens blocked for this customer. |
 | `199` | IP is on the permanent blacklist. |

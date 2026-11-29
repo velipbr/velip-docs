@@ -11,7 +11,7 @@ The Velip Public API v2 is a REST-style HTTP API. Each endpoint is a single PHP 
   - `application/x-www-form-urlencoded` (default).
   - `application/json` — auto-detected from the `Content-Type` header. URL/query parameters take precedence over JSON body keys with the same name.
 - **Encoding**: legacy endpoints return `ISO-8859-1` for some fields; newer ones use UTF-8. When sending text from a UTF-8 client, prefer JSON or set the `encoding` parameter (where supported) to `UTF-8`.
-- **Authentication**: every call requires a `tsid` token (or HTTP Basic). See [Authentication](authentication.md).
+- **Authentication**: every call requires a `tsid` token (HTTP Basic is deprecated and ends on 2026-12-29). See [Authentication](authentication.md).
 - **Response shape** — JSON, with the canonical body:
 
 ```json

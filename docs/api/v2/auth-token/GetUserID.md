@@ -1,6 +1,6 @@
 # Validate credentials (GetUserID)
 
-*Check that your token (or username/password) is valid and retrieve your account ids.*
+*Check that your token is valid and retrieve your account ids.*
 
 
 **Endpoint:** `POST https://<base>/api/v2/GetUserID.php`
@@ -11,12 +11,9 @@ Validates the caller's credentials and returns the customer / user ids ("whoami"
 
 ## Authentication
 
-Two modes are accepted:
+Token only (30 characters). Username and password (HTTP Basic) are not accepted by this endpoint: the answer is `143`.
 
-- **Token** (30 characters) — the recommended mode for all integrations.
-- **HTTP Basic** with username + password.
-
-See [Authentication](../authentication.md).
+The answer is `OK` (HTTP `200`) only when authentication succeeded. See [Authentication](../authentication.md).
 
 ## Request
 
@@ -26,11 +23,6 @@ No parameters. Send only your credentials.
 ```bash curl (token)
 curl -X POST 'https://<base>/api/v2/GetUserID.php' \
   -d 'tsid=YOUR_API_TOKEN'
-```
-
-```bash curl (HTTP Basic)
-curl -X POST 'https://<base>/api/v2/GetUserID.php' \
-  -u "your_user:your_password"
 ```
 ## Response
 ```json 200 OK
@@ -68,10 +60,12 @@ This endpoint is gated by [`log_api_v2`](../authentication.md) — most failures
 | --- | --- | --- |
 | `100` | `fail authentication` | Credentials wrong, account inactive, or required input missing. |
 | `101` | `Token is not valid` | Token malformed or expired (only 10- and 30-character tokens are accepted). |
+| `106` | `IP not authorized` | The IP is not on the account's allowlist. |
 | `110` | `Inactive account` | The customer account is disabled. If it is under review, the message is `Account under review. Contact support.` |
 | `131` | `IP trials exceeded` | Too many attempts from this IP in 10 minutes. |
 | `132` | `user trials exceeded` | Too many failed attempts for this user in 10 minutes. |
-| `140` | `invalid user/pass` | Wrong username or password. |
+| `142` | `API not active` | API access is not enabled for this account. |
+| `143` | `username/password disabled` | Username and password (HTTP Basic) are not accepted by this endpoint. Use a token. |
 | `199` | `IP blocked` | IP is on the permanent blacklist. |
 
 ## Usage tips
