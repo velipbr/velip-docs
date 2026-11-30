@@ -27,7 +27,7 @@ Single call id, in the form `<cdcs_db>_<numeric>` returned by [`MakeTTSCall`](Ma
 
 #### `ctid` — type: *string*
 
-Customer-side correlation id, as sent in `MakeTTSCall` (up to 40 characters). Takes precedence over `cd_id`. Pass `null` to query records with empty `ctid` — this is a **list request** (rate limit, masked numbers and authorized-IP rules apply), even when `cd_id` is also sent. A `ctid` shared by more than one call is also handled as a list request; a `ctid` that matches a single call is a point lookup.
+Customer-side correlation id, as sent in `MakeTTSCall` (up to 100 characters). Takes precedence over `cd_id`. Pass `null` to query records with empty `ctid` — this is a **list request** (rate limit, masked numbers and authorized-IP rules apply), even when `cd_id` is also sent. A `ctid` shared by more than one call is also handled as a list request; a `ctid` that matches a single call is a point lookup.
 
 
 #### `cp_id` — type: *integer*
