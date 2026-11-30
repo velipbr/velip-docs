@@ -61,7 +61,7 @@ Caller id to present on the call. Honored only when the account has a fixed call
 
 #### `ctid` — type: *string*
 
-Customer-side correlation id, up to **80 characters** (a UUID or a SHA-1 hex digest fits). Longer values are cut to 80. It is stored with the call, returned by `GetCallStatus` and sent back in the `rurl` callback. Can be enforced unique per call when `cdcs_uni_ctid=1`.
+Customer-side correlation id, up to **80 characters** (a UUID or a SHA-1 hex digest fits). A longer value is refused with `207` and no call is placed. It is stored with the call, returned by `GetCallStatus` and sent back in the `rurl` callback. Can be enforced unique per call when `cdcs_uni_ctid=1`.
 
 
 #### `cpid` — type: *string*
@@ -480,6 +480,7 @@ In addition to the [global authentication codes](../errors.md), `MakeTTSCall` ma
 | `203` | `number invalid` | `dest` could not be normalized, or `dest` / `dest2` is a WebRTC softphone (`VW…`) that is not of your account. |
 | `204` | `Invalid content` / `Invalid content1` … | Call without `text*` and a `content`, `content1..content5` or `contentfail` that is not an audio id (letters and digits only, e.g. `tf785432937`). |
 | `205` | `Content not found` | An audio parameter references an audio that does not exist or does not belong to the account. In a call without `text*`, `content`, `content1..content5` and `contentfail` must exist; any audio parameter (`content`, `content1..content15`, `contentno`, `contentend`, `contentfail`, `contentdtmf`, `amd`) pointing to another account's audio is rejected. Audios shared by Velip (e.g. silences) and by accounts of the same corporate group are allowed. |
+| `207` | `Invalid ctid: max 80 characters` | `ctid` longer than 80 characters (bytes). |
 | `208` | `Invalid rurl: …` | `rurl` is not a valid URL or points to an internal address. |
 | `209` | `Voice not found` | The call has text and `voice` is not one of the voices returned by [`GetTTSVoices`](GetTTSVoices.md) for the account. The call is not placed. |
 | `210` | `TTS … not permitted in MakeTTSCall` | Voice provider not allowed for this endpoint (e.g., ElevenLabs). |
