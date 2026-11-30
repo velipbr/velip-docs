@@ -76,5 +76,5 @@ Requests refused by validation (codes `460`–`466`) do not count. Prefer one li
 ## Recommendations
 
 - For high-volume integrations, batch sends through a queue and respect the duplicate-suppression window — repeated retries amplify the brute-force counters.
-- Enable the IP allowlist (`cd_ip`) so leaked tokens cannot be used from foreign hosts; this also means a misconfigured deploy that lacks allowlist entries will return `142` rather than burn quota.
+- Enable the IP allowlist (`cd_ip`) so leaked tokens cannot be used from foreign hosts; a deploy from a server whose IP is not on the list is refused (`105` with a token, `140` with HTTP Basic), and those refusals count toward the brute-force limits above, so add the new egress IP before switching servers.
 - When integrating from a fleet of servers, route requests from a stable egress IP (or a small allowlisted set) to make rate-limit accounting predictable.

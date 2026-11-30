@@ -34,7 +34,7 @@ Username and password (HTTP Basic) work only for accounts where Velip enabled th
 
 Move your integration to a token (section 1) before 2026-12-29: create the token in the portal and send it as `tsid` or in the `Authorization: Bearer` header, in place of the username and password.
 
-When HTTP Basic is refused, the answer is `140` whether or not the password was right: wrong password, inactive account or user, API disabled, or HTTP Basic not enabled for the account all look the same.
+When HTTP Basic is refused, the answer is `140` whether or not the password was right: wrong password, inactive account or user, API disabled, HTTP Basic not enabled for the account, or a request from an IP that is not on the account's IP allowlist all look the same.
 
 ## 3. SID (session)
 
@@ -46,8 +46,6 @@ Each customer can restrict API access to a list of allowed IPs (`cd_ip` table, m
 
 - If the customer has **zero** allowlisted IPs, requests are accepted from any IP.
 - If at least one IP is configured, all requests must originate from that list.
-
-Internal Velip IPs (Google Cloud egress and `10.128.0.0/16`) are always allowed.
 
 ## Brute-force protection
 
@@ -79,12 +77,12 @@ See [Error codes](errors.md) for the full table. The most common ones in this co
 | --- | --- |
 | `100` | `fail authentication` — token invalid, account inactive, or required parameters missing. |
 | `102` | `SID not found` — `sid`/`tsid` does not exist or expired. |
+| `105` | `IP not authorized: <ip>` — the token's account has an IP allowlist and the request IP is not on it. With HTTP Basic the same case answers `140`. |
 | `114` | `Token not allowed for REST API` — the token was created for the MCP Server (manual MCP token or OAuth connector) and only works through it. Use a regular API token for direct calls. |
-| `106` | IP not authorized: not on the account's IP allowlist. |
 | `130` | No username or password supplied. |
 | `131` | Too many attempts from this IP (temporary). |
 | `132` | Too many attempts for this user (temporary). |
-| `140` | Username or password invalid, or HTTP Basic not accepted for this account. |
+| `140` | Username or password invalid, HTTP Basic not accepted for this account, or the request IP is not on the account's IP allowlist. |
 | `142` | API access is not enabled for this account. |
 | `143` | HTTP Basic is no longer accepted (from 2026-12-29; `GetUserID` already). Use a token. |
 | `198` | All tokens blocked for this customer. |
