@@ -61,7 +61,7 @@ Caller id to present on the call. Honored only when the account has a fixed call
 
 #### `ctid` — type: *string*
 
-Customer-side correlation id, up to **100 characters** (a UUID or a SHA-1 hex digest fits). Longer values are cut to 100. It is stored with the call, returned by `GetCallStatus` and sent back in the `rurl` callback. Can be enforced unique per call when `cdcs_uni_ctid=1`.
+Customer-side correlation id, up to **80 characters** (a UUID or a SHA-1 hex digest fits). Longer values are cut to 80. It is stored with the call, returned by `GetCallStatus` and sent back in the `rurl` callback. Can be enforced unique per call when `cdcs_uni_ctid=1`.
 
 
 #### `cpid` — type: *string*
