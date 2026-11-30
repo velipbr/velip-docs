@@ -37,13 +37,13 @@ Successful responses use `status: "OK"` and `status_code: "0"`.
 | `100` | `fail authentication` | Authentication routine did not return a usable account context. Check `tsid`, `sid`, or HTTP Basic. |
 | `102` | `SID not found` | The `sid`/`tsid` is unknown or has expired. Excessive `102`s trigger the anti-probe blacklist. |
 | `105` | `IP not authorized: <ip>` | The token's account has an IP allowlist and the request comes from an IP that is not on it. With HTTP Basic the same case answers `140`. |
-| `110` | `account inactive` | The customer account is disabled, or it is under review (message `Account under review. Contact support.`). In both cases every credential of the account (token, username and password, MCP connector) is refused until support re-enables it. |
+| `110` | `account inactive` | The customer account is disabled, or it is under review (message `Account under review. Contact support.`). In both cases every credential of the account is refused until support re-enables it: a token or the MCP connector gets `110`; HTTP Basic gets `140`. |
 | `114` | `Token not allowed for REST API` | The token was created for the MCP Server (manual MCP token or OAuth connector) and is only accepted through it. Use a regular API token for direct REST calls. |
 | `123` | `permission denied` | The token has insufficient permissions for this endpoint. |
 | `130` | `no user/pass` | Required `username`/`password` not sent on a Basic-only flow. |
 | `131` | `IP trials exceeded` | More than 20 attempts in 10 minutes from this IP — temporary block. |
 | `132` | `user trials exceeded` | More than 5 attempts in 10 minutes for this user — temporary block. |
-| `140` | `invalid user/pass` | Incorrect credentials, or username and password are not accepted for this account (inactive account or user, API disabled, HTTP Basic not enabled, or a request from an IP that is not on the account's IP allowlist). The answer is the same in every case and does not say whether the password was right. |
+| `140` | `invalid user/pass` | Incorrect credentials, or username and password are not accepted for this account (inactive account or user, account under review, API disabled, HTTP Basic not enabled, or a request from an IP that is not on the account's IP allowlist). The answer is the same in every case and does not say whether the password was right. Every `140` counts toward the [brute-force limits](rate-limits.md), so stop retrying instead of calling in a loop. |
 | `142` | `API not active` | API access is not enabled for this account. Contact support. |
 | `143` | `username/password disabled` | Username and password (HTTP Basic) are not accepted: by `GetUserID` already, and by every endpoint from 2026-12-29. Use an API token. |
 | `198` | `tokens blockeds` | The customer flag `cdcs_tokens_blockeds` is set — all tokens are disabled. |

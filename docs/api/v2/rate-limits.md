@@ -6,7 +6,7 @@ The Velip API enforces several layers of throttling. They are independent — a 
 
 ## 1. Anti brute-force (authentication)
 
-Counted on **failed** attempts only. See [Authentication](authentication.md) for the full table.
+Counted on **failed** attempts only. See [Authentication](authentication.md) for the full table. With HTTP Basic, every refusal answers `140` (wrong password, inactive account, account under review, API disabled, IP not on the allowlist) and counts here: an integration that keeps calling after a `140` can get its IP permanently blacklisted, and re-enabling the account does not remove it. Stop retrying and contact support.
 
 | Counter | Window | Result |
 | --- | --- | --- |
