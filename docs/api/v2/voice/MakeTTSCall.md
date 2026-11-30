@@ -333,7 +333,7 @@ A call can notify two addresses, and setting both does not conflict:
 | Callback | Where it goes | When |
 | --- | --- | --- |
 | End of call | The call's `rurl` when sent; otherwise the account's **Return URL** (panel, webhook settings). Never both. | Once per call, when it ends, with the full result (including `ctid`). Uses the account's HTTP method, data format, authentication and headers. |
-| During the call | The account's **Answered URL**, when set, whether or not `rurl` was sent. | On events of the call: `callstart` (destination answered), `recstart` / `recend` (recording) and `digit` (key pressed). Fields `cd_id`, `ctid`, `event` and `audiourl`. With `POST` they go as form fields (`multipart/form-data`), not JSON; with `GET`, in the query string. |
+| During the call | The account's **Answered URL**, when set, whether or not `rurl` was sent. | On events of the call: `callstart` (destination answered), `recstart` / `recend` (recording) and `digit` (key pressed). Fields `cd_id` (with the table prefix, e.g. `u_76178479`; the number after `_` is the `cd_id` of the end-of-call callback), `ctid`, `event` and `audiourl`. With `POST`, the body follows the **Answered URL format** option in the panel: *Same as data format* (JSON, XML, or form for VAR), *JSON*, or *Form* (`multipart/form-data`). With `GET`, the fields go in the query string. |
 
 With `repeat`, each attempt is a call of its own: it gets a new `cd_id`, keeps the same `ctid`, and sends its own end-of-call callback (also for attempts not answered).
 
