@@ -326,6 +326,19 @@ In calls with a second leg, the end-of-call callback carries one set of fields p
 | `cd_price` | Rate of the first leg. |
 | `cd_value` | Total charged: first leg + second leg. With a WebRTC softphone as `dest`, the first leg (VoIP) has zero rate, so `cd_value` is the cost of the call to `dest2`. |
 
+##### Callbacks of a call
+
+A call can notify two addresses, and setting both does not conflict:
+
+| Callback | Where it goes | When |
+| --- | --- | --- |
+| End of call | The call's `rurl` when sent; otherwise the account's **Return URL** (panel, webhook settings). Never both. | Once per call, when it ends, with the full result (including `ctid`). Uses the account's HTTP method, data format, authentication and headers. |
+| During the call | The account's **Answered URL**, when set, whether or not `rurl` was sent. | On events of the call: `callstart` (destination answered), `recstart` / `recend` (recording) and `digit` (key pressed). Fields `cd_id`, `ctid`, `event` and `audiourl`. With `POST` they go as form fields (`multipart/form-data`), not JSON; with `GET`, in the query string. |
+
+With `repeat`, each attempt is a call of its own: it gets a new `cd_id`, keeps the same `ctid`, and sends its own end-of-call callback (also for attempts not answered).
+
+A delivery counts as received when your endpoint answers HTTP `200` or `201` within 3 seconds (2 seconds to connect). Redirects are followed only on the same host. By default there is one attempt per callback. The **Webhook returns** report in the panel lists the deliveries that took more than 2 seconds or were refused; to list every delivery of the account, ask support to turn on full logging.
+
 
 #### `numlim` — type: *integer*
 
