@@ -66,6 +66,7 @@ curl -X POST 'https://<base>/api/v2/GetWebRTC.php' \
 
 - `userid` is the agent's id **in your system**: letters and digits only, 1 to 30 characters. Use one per agent and keep it stable; the same `userid` always returns the same softphone. The `sipname` is derived from it: store the `sipname` returned, do not build it yourself.
 - Send to the browser only what the page needs (`sipname`, `sipsecret`, `sipserver`, `wss_url`, `ice_servers`), over HTTPS, and keep `sipsecret` and the TURN credential in `ice_servers` out of logs and browser storage. `ice_servers` includes a TURN relay (TLS on port 443) for networks that block UDP: pass it to the browser as it comes.
+- Call `GetWebRTC` every time the agent's screen opens and use the credentials it returns; do not store `sipsecret` in your system. The password changes after a `reset` and when a softphone that is not registered is removed in the nightly maintenance (the next call creates it again with a new password). Softphones registered at that moment are kept.
 - To replace a softphone password (for example, after a leak), call `GetWebRTC` again with `"reset": "1"` in a POST. The old password stops working right away; pages using it must fetch the credentials again.
 
 ## Step 2 — Register the softphone (browser)
@@ -221,7 +222,7 @@ The agent's browser rings almost immediately; your page answers it (Step 2) and 
 
 | Symptom | What to check |
 | --- | --- |
-| `registrationFailed` with `Authentication Error` | The page is using an old `sipsecret` (for example, after a `reset`). Fetch the credentials again. |
+| `registrationFailed` with `Authentication Error` | The page is using an old `sipsecret` (after a `reset`, or the softphone was removed in the nightly maintenance while it was not registered). Fetch the credentials again with `GetWebRTC`. |
 | Calls sometimes ring in another tab, or stop arriving | The same credentials are open in two tabs or devices: keep one active page per agent. |
 | `disconnected` right after start | The page reaches `wss_url` over port 443. Corporate proxies that block WebSocket prevent the connection. |
 | Call connects but there is no audio | Microphone permission denied, page not served over HTTPS, or the browser blocked autoplay of `remoteAudio` (the agent must interact with the page once before the first call). Networks that block UDP need the TURN entry of `ice_servers`: check that your page passes the whole list to `pcConfig.iceServers`. |

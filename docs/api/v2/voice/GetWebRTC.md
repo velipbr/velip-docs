@@ -5,7 +5,7 @@
 
 **Endpoint:** `POST https://<base>/api/v2/GetWebRTC.php`
 
-Returns the SIP user, password and server that a browser softphone uses to register on the Velip WebRTC server. The softphone is identified by your `userid`: the first call creates it with a random password, later calls return the same credentials.
+Returns the SIP user, password and server that a browser softphone uses to register on the Velip WebRTC server. The softphone is identified by your `userid`: the first call creates it with a random password, and later calls return the same credentials while it is in use. Softphones that are not registered are removed in the nightly maintenance, and the next call creates the softphone again with a new password, so call `GetWebRTC` every time the agent's screen opens and do not store `sipsecret`.
 
 The endpoint must be enabled for your account by Velip, with the number of softphones you need. Until then it answers `204` (HTTP 403); ask Velip support to enable it.
 
@@ -72,7 +72,7 @@ curl -X POST 'https://<base>/api/v2/GetWebRTC.php' \
 - **`return.sipname`** (*string*) — SIP user of the softphone (15 characters, always the same for the same `userid`). It is also the `dest` you send to [`MakeTTSCall`](MakeTTSCall.md) to call this agent.
 
 
-- **`return.sipsecret`** (*string*) — SIP password. It stays the same until you call with `reset=1`.
+- **`return.sipsecret`** (*string*) — SIP password. It changes when you call with `reset=1` and when an unregistered softphone is removed in the nightly maintenance: request it each time the agent's screen opens.
 
 
 - **`return.sipserver`** (*string*) — SIP domain: the softphone registers as `sip:<sipname>@<sipserver>`.
