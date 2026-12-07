@@ -148,6 +148,11 @@ Status after the destinations are loaded: `1` active, `0` inactive. Creation is 
 Idempotency key (8 to 64 letters, digits or `. _ : -`). Repeating a request with the same `request_id` **and the same parameters** within 30 minutes (recognized for 30 to 60 minutes) returns the campaign already created, with `return.duplicate_request = "1"`, instead of creating another one, and does not generate a new destination list from `datajson`/upload. Use it to retry safely after a timeout or a connection error; send a new value for each new campaign. The same `request_id` with different parameters (or a different uploaded file) is a different request and creates a new campaign. Two simultaneous requests with the same key are serialized. A campaign whose loading failed (`cp_ativo` `0` with `cp_status_txt` starting `Falha na geração`) is ignored, so the retry creates a new one. Without `request_id`, behavior is unchanged.
 
 
+#### `allow_repeat` — type: *string* — default: `0`
+
+Applies when the destination list is sent in the request (`datajson` or an uploaded file). The same list (identical content) can create only one campaign per account per day: a second request with the same list on the same day returns error `235` with `return.existing_cp_id`, and nothing is created, even if the first campaign is inactive. Send `allow_repeat=1` to create another campaign with the same list on purpose. On another day the same list is accepted without this parameter. A campaign whose loading failed (`Falha na geração`) does not count. Simultaneous requests with the same list are serialized: the first creates the campaign and the others receive `235`. Lists referenced by `cdlc_id` are not checked (see code `230`).
+
+
 #### `limit_name` — type: *integer* — default: `1`
 
 How much of the destination's name is spoken in the `NOME` variable: `0` full name, `1` first name only, `2` first and second name.
@@ -358,6 +363,7 @@ curl -X POST 'https://<base>/api/v2/CreateCampaign.php' \
 - **`return.cp_id`** (*string*) — Newly created campaign id (`cd_programa.cp_id`). Use it with [`ChangeCampaign`](ChangeCampaign.md) and [`GetCampaignsList`](GetCampaignsList.md).
 - **`return.settings`** (*object*) — Values saved on the campaign: `max_answered`, `vel`, `resends`, `time_resends` (minutes), `no_block`, `group`, `mobile`. Check them against the request.
 - **`return.duplicate_request`** (*string*) — `"1"` only when a previous request with the same `request_id` had already created the campaign: `cp_id` is that campaign and nothing new was created.
+- **`return.existing_cp_id`** (*string*) — Only with error `235`: the campaign that already used the same destination list today. `cp_id` is `null` because nothing was created.
 
 
 ## Error codes
@@ -380,7 +386,10 @@ In addition to [global authentication codes](../errors.md), `CreateCampaign` may
 | `231` | `cp_ativo` is not `0` or `1`. |
 | `232` | A request with the same `request_id` is still being processed (waited 60 s). Repeat the same request in about a minute. |
 | `233` | `request_id` is not 8 to 64 letters, digits or `. _ : -`. |
-| `263` | Internal error checking `request_id` (database). Nothing was created; retry later. |
+| `235` | The same destination list (`datajson` or uploaded file) was already used today in another campaign of the account (`return.existing_cp_id`). Nothing was created. Use that campaign, or send `allow_repeat=1` to create another one on purpose. |
+| `236` | Another request with the same destination list is still being processed (waited 60 s). Check [GetCampaignsList](GetCampaignsList.md) before sending it again. |
+| `237` | `allow_repeat` is not `0` or `1`. |
+| `263` | Internal error checking `request_id` or the repeated destination list (database). Nothing was created; retry later. |
 | `240`–`244` | Audio assets referenced (`content`, `contentno`, `contentfail`, `amd`, `content2..content8`) not found **or not available to the account**. An account can use its own audio, Velip system audio and audio of accounts in the same corporate group; audio of another account returns the same "not found" message, so the response does not reveal whether that audio exists. |
 | `250`/`251` | Group or destination list invalid. |
 | `252` | `compw` not recognized. |
