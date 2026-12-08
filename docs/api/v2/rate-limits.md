@@ -73,8 +73,23 @@ Voice and SMS endpoints can apply a regional time block (DDD-level) when the cus
 
 Requests refused by validation (codes `460`–`466`) do not count. Prefer one list by campaign or period over polling each message or call.
 
+## 6. Destination lists and campaigns
+
+Per account, counted together for the API, the MCP tools, the Velip portal and FTP. Hours are clock hours in server time (14:00–14:59).
+
+| Limit | Default | Result |
+| --- | --- | --- |
+| Destination lists being generated at the same time | 2. A further list waits up to 2 minutes for a free slot; up to 3 lists can wait at once, and the next one is refused right away | HTTP 429, code `429`, with `Retry-After`. |
+| Destination lists per hour ([`CreateDestinationBase`](destinations/CreateDestinationBase.md) and the inline list of [`CreateCampaign`](campaigns/CreateCampaign.md)) | 1,000 | HTTP 429, code `429`, with `Retry-After` up to the next hour. |
+| Campaigns per hour ([`CreateCampaign`](campaigns/CreateCampaign.md), clone included) | 600 | HTTP 429, code `429`, with `Retry-After` up to the next hour. |
+| Destination records per day | 1,000,000 | HTTP 429, code `429`, with `Retry-After` up to midnight. |
+| Records in one list | 200,000 | HTTP 400, code `276`. Split the list. |
+
+Nothing is created when a request is refused. When `CreateCampaign` carries a list and the campaign limit is reached, the list is not generated either. New accounts start with lower limits. If your operation needs higher limits, contact support.
+
 ## Recommendations
 
+- Send destination lists one at a time per account, and reuse a list (`cdlc_id`) for several campaigns instead of uploading it again.
 - For high-volume integrations, batch sends through a queue and respect the duplicate-suppression window — repeated retries amplify the brute-force counters.
 - Enable the IP allowlist (`cd_ip`) so leaked tokens cannot be used from foreign hosts; a deploy from a server whose IP is not on the list is refused (`105` with a token, `140` with HTTP Basic), and those refusals count toward the brute-force limits above, so add the new egress IP before switching servers.
 - When integrating from a fleet of servers, route requests from a stable egress IP (or a small allowlisted set) to make rate-limit accounting predictable.

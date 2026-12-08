@@ -105,6 +105,8 @@ curl -X POST 'https://<base>/api/v2/CreateDestinationBase.php' \
 | `205` | `not allowed executable file` | The uploaded file extension is rejected. |
 | `210` | (auth message) | Authentication failed and was forwarded from `log_api_v2`. |
 | `230` | `Erro na base ...` | The internal upload service returned an error or zero valid destinations. |
+| `276` | `Destination list too large: ...` | The list has more records than the account allows in one list (200,000 by default; HTTP 400). Split the list. Nothing was created. |
+| `429` | `Too many destination lists ...` / `Hourly limit ...` / `Daily limit ...` | Account creation limit reached: lists being generated at the same time (2, a third one waits up to 2 minutes), lists per hour or records per day (HTTP 429, with a `Retry-After` header in seconds). Nothing was created. See [Rate limits](../rate-limits.md#6-destination-lists-and-campaigns). |
 
 > **Note**
 > Lists are stored on the upload server and processed asynchronously. `num_dest` reflects only the records that were validated synchronously — additional cleanup (deduplication, block-list filtering) happens at campaign-generation time.

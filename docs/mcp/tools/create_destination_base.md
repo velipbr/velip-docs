@@ -7,7 +7,9 @@
 | **Permission** | `destinations` |
 | **REST equivalent** | [CreateDestinationBase](../../api/v2/destinations/CreateDestinationBase.md) |
 
-Imports destinations as JSON. Recommended max: 500,000 numbers per base.
+Imports destinations as JSON. Maximum: 200,000 numbers per base (error `276` above it).
+
+The account has creation limits: 2 bases being generated at the same time (a third one waits up to 2 minutes), bases per hour and records per day. Over a limit the call fails with error `429` and a message saying when to try again, and nothing is created. Send one base at a time. See [Rate limits](../../api/v2/rate-limits.md#6-destination-lists-and-campaigns).
 
 ## Parameters
 

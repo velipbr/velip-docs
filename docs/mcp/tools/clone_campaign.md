@@ -42,6 +42,7 @@ Success means the campaign was accepted. Its destinations load in the background
 - To confirm the load, call [get_campaigns_list](get_campaigns_list.md) with `cp_id`: `cp_active` `2` means still loading, then `1` or `0`.
 - Do not change `cp_active` while it is `2`: the loader sets the final status when it finishes.
 - Do not repeat a call that returned success. After a timeout or connection error, repeating the exact same call (same arguments) within 30 minutes is safe: the server sends an idempotency key built from the arguments, and the platform returns the campaign already created with `duplicate_request: true` instead of a new one. Changing any argument creates a new campaign.
+- The account has creation limits (destination lists being generated at the same time, lists and campaigns per hour, records per day and per list). Over a limit the call fails with error `429` and a message saying when to try again (`276` for a list that is too large), and nothing is created. Wait and try once more; do not retry in a loop. See [Rate limits](../../api/v2/rate-limits.md#6-destination-lists-and-campaigns).
 - If loading dies, after about 30 minutes the campaign shows `cp_active` `0` with `cp_status_txt` starting `Falha na geração`: it cannot be activated; create it again.
 
 ## Example

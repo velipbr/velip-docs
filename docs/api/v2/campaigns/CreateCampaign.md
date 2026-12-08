@@ -398,6 +398,8 @@ In addition to [global authentication codes](../errors.md), `CreateCampaign` may
 | `261` | DB error inserting the campaign row. |
 | `262` | Campaign id was not generated (parameter validation failed silently). |
 | `270`–`275` | Failure generating the destination list from inline data (`datacsv`/`datajson`). |
+| `276` | The inline list has more records than the account allows in one list (200,000 by default; HTTP 400). Split the list. Nothing was created. |
+| `429` | Account creation limit reached: campaigns per hour, destination lists being generated at the same time, lists per hour or records per day (HTTP 429, with a `Retry-After` header in seconds). The message says which limit and when to try again. Nothing was created; with an inline list, the list was not generated either. See [Rate limits](../rate-limits.md#6-destination-lists-and-campaigns). |
 | `280` | `urlcontent` was sent. Audio by URL is no longer supported: send the audio in `audio64`, or create it with [CreateAudioFile](../audio-files/CreateAudioFile.md) and send the returned `cdw_file` in `content`. Nothing was created. |
 | `281` | Audio generation failed (TTS or conversion of the audio sent in `audio` / `audio64`). |
 | `283` | `audio file type not recognized`: the content sent in `audio` / `audio64` is not a supported audio file. The campaign is not created. |
