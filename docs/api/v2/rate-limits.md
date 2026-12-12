@@ -51,7 +51,7 @@ Each customer maintains a destination block list (`cd_bloqueados_cli`). Sends to
 
 ### Per-call regional / holiday block
 
-Voice and SMS endpoints can apply a regional time block (DDD-level) when the customer enables it (`bkddd=1` or `bkddd=2`). Sends outside the configured window return code `230` (`block ddd time`). With `bkddd=2`, the message is queued silently rather than rejected outright.
+[`MakeTTSCall`](voice/MakeTTSCall.md) applies the calling-time window of the destination's area code (time of day, Saturday, weekend and holidays) when the request carries `bkddd=1` or `bkddd=2`. Outside the window the call is not placed and the response is HTTP 400 with code `230` (`block ddd time`). With `bkddd=2` the attempt is also recorded in the call history with status `SK` (skipped) and the response carries its `cd_id`. In both cases there is no queue and no automatic retry: send the call again inside the window.
 
 ## 4. Credit purchase
 
