@@ -37,12 +37,12 @@ Free-text description.
 
 #### `ai_tutor_id` — type: *integer*
 
-ID of a `cc_bot_agent` (active) used as a tutor for human operators.
+ID of one of your active agents, used as a tutor for human operators.
 
 
 #### `ai_chatbot_id` — type: *integer*
 
-ID of a `cc_bot_agent` (active) used as the autonomous chatbot for the queue.
+ID of one of your active agents, used as the autonomous chatbot for the queue.
 
 
 ### Quick-action buttons
@@ -129,8 +129,8 @@ curl -X POST 'https://<base>/api/v2/CreateCenterQueue.php' \
 | `230` | `Nome da fila Ã© obrigatÃ³rio` | Missing `name`. |
 | `231` | `Tipo da fila Ã© obrigatÃ³rio` | Missing `type`. |
 | `232` | `Tipo invÃ¡lido` | `type` not in `[au, ch]`. |
-| `233` | `Tutor de IA nÃ£o encontrado ou inativo` | `ai_tutor_id` does not match an active `cc_bot_agent` for this customer. |
-| `234` | `Chatbot de IA nÃ£o encontrado ou inativo` | `ai_chatbot_id` does not match an active `cc_bot_agent` for this customer. |
+| `233` | `Tutor de IA nÃ£o encontrado ou inativo` | `ai_tutor_id` is not an active agent of your account. |
+| `234` | `Chatbot de IA nÃ£o encontrado ou inativo` | `ai_chatbot_id` is not an active agent of your account. |
 | `235` | `Nenhum template vÃ¡lido encontrado` | None of the `templates` ids was valid for the customer. |
 | `236`/`237` | DB error | Insert failed at the database layer. |
 
