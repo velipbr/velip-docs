@@ -337,7 +337,7 @@ A call can notify two addresses, and setting both does not conflict:
 
 With `repeat`, each attempt is a call of its own: it gets a new `cd_id`, keeps the same `ctid`, and sends its own end-of-call callback (also for attempts not answered).
 
-A delivery counts as received when your endpoint answers HTTP `200` or `201` within 3 seconds (2 seconds to connect). Redirects are followed only on the same host. By default there is one attempt per callback. The **Webhook returns** report in the panel lists the deliveries that took more than 2 seconds or were refused; to list every delivery of the account, ask support to turn on full logging.
+A delivery counts as received when your endpoint answers with any HTTP `2xx` status within 3 seconds (2 seconds to connect). Redirects are followed only on the same host. By default there is one attempt per callback. The **Webhook returns** report in the panel lists the deliveries that took more than 2 seconds or were refused; to list every delivery of the account, ask support to turn on full logging.
 
 
 #### `numlim` — type: *integer*
