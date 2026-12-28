@@ -45,7 +45,7 @@ Successful responses use `status: "OK"` and `status_code: "0"`.
 | `132` | `user trials exceeded` | More than 5 attempts in 10 minutes for this user — temporary block. |
 | `140` | `invalid user/pass` | Incorrect credentials, or username and password are not accepted for this account (inactive account or user, account under review, API disabled, HTTP Basic not enabled, or a request from an IP that is not on the account's IP allowlist). The answer is the same in every case and does not say whether the password was right. Every `140` counts toward the [brute-force limits](rate-limits.md), so stop retrying instead of calling in a loop. |
 | `142` | `API not active` | API access is not enabled for this account. Contact support. |
-| `143` | `username/password disabled` | Username and password (HTTP Basic) are not accepted: by `GetUserID` already, and by every endpoint from 2026-12-29. Use an API token. |
+| `143` | `username/password disabled` | Username and password (HTTP Basic) are not accepted: by `GetUserID` already, and by every endpoint from 2027-03-30. Use an API token. |
 | `198` | `tokens blockeds` | The customer flag `cdcs_tokens_blockeds` is set — all tokens are disabled. |
 | `199` | `IP blocked` | IP is on the permanent blacklist (`cd_ip_blacklist`). |
 

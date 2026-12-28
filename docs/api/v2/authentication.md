@@ -2,7 +2,7 @@
 
 *Tokens (tsid), HTTP Basic, IP allowlists, and brute-force protection.*
 
-The Velip Public API v2 supports token authentication (`tsid`) for all integrations. HTTP Basic (username and password) is deprecated and ends on **2026-12-29**.
+The Velip Public API v2 supports token authentication (`tsid`) for all integrations. HTTP Basic (username and password) is deprecated and ends on **2027-03-30**.
 
 ## 1. Token (`tsid`) — recommended
 
@@ -30,9 +30,9 @@ The server checks the token against `cd_psid` and resolves the active customer (
 
 ## 2. HTTP Basic (deprecated)
 
-Username and password (HTTP Basic) work only for accounts where Velip enabled this mode, and the password is the same one used to sign in to the portal. It ends on **2026-12-29**: from that day every request with username and password gets `143`. [`GetUserID`](auth-token/GetUserID.md) already does not accept it.
+Username and password (HTTP Basic) work only for accounts where Velip enabled this mode, and the password is the same one used to sign in to the portal. It ends on **2027-03-30**: from that day every request with username and password gets `143`. [`GetUserID`](auth-token/GetUserID.md) already does not accept it.
 
-Move your integration to a token (section 1) before 2026-12-29: create the token in the portal and send it as `tsid` or in the `Authorization: Bearer` header, in place of the username and password.
+Move your integration to a token (section 1) before 2027-03-30: create the token in the portal and send it as `tsid` or in the `Authorization: Bearer` header, in place of the username and password.
 
 When HTTP Basic is refused, the answer is `140` whether or not the password was right: wrong password, inactive account or user, account under review, API disabled, HTTP Basic not enabled for the account, or a request from an IP that is not on the account's IP allowlist all look the same.
 
@@ -84,6 +84,6 @@ See [Error codes](errors.md) for the full table. The most common ones in this co
 | `132` | Too many attempts for this user (temporary). |
 | `140` | Username or password invalid, inactive account or user, account under review, API disabled, HTTP Basic not accepted for this account, or the request IP is not on the account's IP allowlist. |
 | `142` | API access is not enabled for this account. |
-| `143` | HTTP Basic is no longer accepted (from 2026-12-29; `GetUserID` already). Use a token. |
+| `143` | HTTP Basic is no longer accepted (from 2027-03-30; `GetUserID` already). Use a token. |
 | `198` | All tokens blocked for this customer. |
 | `199` | IP is on the permanent blacklist. |

@@ -36,7 +36,7 @@ curl -X POST 'https://<base>/api/v2/MakeSMS.php' \
   }'
 ```
 
-Username and password (HTTP Basic) are deprecated and end on 2026-12-29: use a token. See [Authentication](authentication.md#2-http-basic-deprecated).
+Username and password (HTTP Basic) are deprecated and end on 2027-03-30: use a token. See [Authentication](authentication.md#2-http-basic-deprecated).
 ## Response format
 
 Successful calls return HTTP `200` with this shape:
