@@ -37,6 +37,8 @@ Both interfaces use the **same account token** and enforce the **same business r
 
 Tools not listed in your `tools/list` response are hidden because your token lacks permission for that channel — not because they do not exist.
 
+To tune AI agents (records, tests and changes to the flow of FastFlow agents) there is a separate connection: [Velip AI Tuning](tuning.md).
+
 ## Transport
 
 - **Protocol:** MCP over **Streamable HTTP** (stateless JSON-RPC)

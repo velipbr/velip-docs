@@ -10,6 +10,7 @@ The Velip MCP server exposes Velip APIs (SMS, voice, WhatsApp, email, campaigns)
 | Getting started | [getting-started.md](getting-started.md) |
 | Authentication | [authentication.md](authentication.md) |
 | Permissions | [permissions.md](permissions.md) |
+| Velip AI Tuning (AI agents, separate connection) | [tuning.md](tuning.md) |
 
 ## Connect a client
 
@@ -44,3 +45,4 @@ Full tool index: [tools/README.md](tools/README.md)
 | --- | --- |
 | MCP (Streamable HTTP) | `https://vox20.velip.com.br/mcpserver/velip` |
 | Health check | `https://vox20.velip.com.br/mcpserver/velip/health` |
+| Velip AI Tuning (separate connection) | `https://vox20.velip.com.br/mcpserver/tuning` |
