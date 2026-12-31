@@ -39,6 +39,7 @@ The one exception is **direct publishing**: a person can turn it on for one agen
 
 | Tool | Level | What it does |
 | --- | --- | --- |
+| `tuning_guide` | Read | The FastFlow guide below, by topic. No data of the account |
 | `tuning_records` | Read | Lists the records, or returns one |
 | `tuning_agent` | Read | Versions, report markers and what each page of the flow says |
 | `tuning_metrics` | Read | Counts calls by period, version and group of an A/B test |
@@ -65,7 +66,7 @@ Addresses and credentials of the flow are never returned: `[url:…]` and `[hidd
 
 ## Guide for the AI agent (skill)
 
-[FastFlow agent guide](fastflow-agent/SKILL.md): how to build or adjust a FastFlow flow with these tools, with the [flow format](fastflow-agent/reference/flow-format.md) and [design and testing](fastflow-agent/reference/design.md). It is written for the AI agent, in the *Agent Skills* format. To install it as a skill, copy the folder [`docs/mcp/fastflow-agent`](https://github.com/velipbr/velip-docs/tree/main/docs/mcp/fastflow-agent) to the skills folder of your agent (in Claude Code, `.claude/skills/`). Without installing, ask the agent to read the page.
+[FastFlow agent guide](fastflow-agent/SKILL.md): how to build or adjust a FastFlow flow with these tools, with the [flow format](fastflow-agent/reference/flow-format.md) and [design and testing](fastflow-agent/reference/design.md). It is written for the AI agent, in the *Agent Skills* format. To install it as a skill, copy the folder [`docs/mcp/fastflow-agent`](https://github.com/velipbr/velip-docs/tree/main/docs/mcp/fastflow-agent) to the skills folder of your agent (in Claude Code, `.claude/skills/`). Without installing, the agent gets the same text from the tool `tuning_guide`.
 
 ## Limits
 

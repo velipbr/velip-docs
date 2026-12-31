@@ -17,6 +17,8 @@ This skill works with the tools of one MCP server:
 - URL: `https://vox20.velip.com.br/mcpserver/tuning` (remote, OAuth sign-in, no token to copy).
 - Access level: **Read, record and adjust the flow**. With a lower level the `tuning_flow_*` tools are not available; you can still read (`tuning_agent`, `tuning_metrics`) and record.
 
+The tool `tuning_guide` returns this same guide, always in the current version.
+
 If the tools are missing, tell the user to add the connector and sign in, and stop there. Setup, access levels and limits: [Velip AI Tuning](https://github.com/velipbr/velip-docs/blob/main/docs/mcp/tuning.md).
 
 ## What you can and cannot do
