@@ -63,6 +63,10 @@ Addresses and credentials of the flow are never returned: `[url:…]` and `[hidd
 4. `tuning_flow_test` with short lines, the way people answer: `"sim"`, `"não"`, `"quanto?"`.
 5. `tuning_flow_submit` with `action: "publish"`. A person reviews and publishes.
 
+## Guide for the AI agent (skill)
+
+[FastFlow agent guide](fastflow-agent/SKILL.md): how to build or adjust a FastFlow flow with these tools, with the [flow format](fastflow-agent/reference/flow-format.md) and [design and testing](fastflow-agent/reference/design.md). It is written for the AI agent, in the *Agent Skills* format. To install it as a skill, copy the folder [`docs/mcp/fastflow-agent`](https://github.com/velipbr/velip-docs/tree/main/docs/mcp/fastflow-agent) to the skills folder of your agent (in Claude Code, `.claude/skills/`). Without installing, ask the agent to read the page.
+
 ## Limits
 
 | Limit | Value |

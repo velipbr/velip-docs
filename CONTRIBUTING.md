@@ -50,6 +50,7 @@ docs/
     overview.md, getting-started.md, authentication.md, permissions.md
     clients/                   # Cursor, Claude, curl, custom client
     tools/                     # one page per MCP tool
+    fastflow-agent/            # skill for AI agents (SKILL.md + reference/)
 ```
 
 ## Publishing

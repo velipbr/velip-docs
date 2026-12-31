@@ -11,6 +11,7 @@ The Velip MCP server exposes Velip APIs (SMS, voice, WhatsApp, email, campaigns)
 | Authentication | [authentication.md](authentication.md) |
 | Permissions | [permissions.md](permissions.md) |
 | Velip AI Tuning (AI agents, separate connection) | [tuning.md](tuning.md) |
+| FastFlow agent guide (skill for AI agents) | [fastflow-agent/SKILL.md](fastflow-agent/SKILL.md) |
 
 ## Connect a client
 
