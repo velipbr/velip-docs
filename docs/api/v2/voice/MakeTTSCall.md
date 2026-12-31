@@ -71,7 +71,11 @@ Optional campaign id, used to group analytics for many calls.
 
 #### `httpdup` — type: *integer* — default: `10`
 
-Duplicate-suppression window (seconds, 1–600). Returns code `244` when triggered. Pass `0` to disable. A request rejected by validation before becoming a call (codes such as `201`, `203`, `204`, `205`, `208`, `209`, `210`) does not count, so the corrected request can be sent again right away.
+Duplicate-suppression window (seconds, 1–600). A new request to the same `dest` within the window is refused with code `244`, **even when the text or the audio is different**: only the account and the number are compared, not the content. Pass `0` to disable.
+
+To send more than one message to the same number, put them in a single call or wait until the window ends. An immediate retry after a `244` is refused again; the refused request does not extend the window. With `httpdup=0` the calls may go out at the same time, and the second one may find the line busy.
+
+A request rejected by validation before becoming a call (codes such as `201`, `203`, `204`, `205`, `208`, `209`, `210`) does not count, so the corrected request can be sent again right away. A request refused with `220` or `250` does count.
 
 
 ## TTS placeholders
@@ -499,8 +503,8 @@ In addition to the [global authentication codes](../errors.md), `MakeTTSCall` ma
 | `210` | `TTS … not permitted in MakeTTSCall` | Voice provider not allowed for this endpoint (e.g., ElevenLabs). |
 | `220` | `DP` | Duplicate `ctid` for the customer (when `cdcs_uni_ctid=1`). |
 | `230` | `block ddd time` | Outside the calling-time window of the destination's area code (see `bkddd`). With `bkddd=2` the response carries the `cd_id` of the attempt recorded as `SK`. |
-| `244` | `http duplicity` | Duplicate within `httpdup` window. |
-| `250` | `<MakeCall status>` | Underlying `MakeCall.php` failed; `errodet` carries the raw response. |
+| `244` | `http duplicity` | There was another request to the same `dest` within the `httpdup` window. The content is not compared: a different message to the same number is also refused. |
+| `250` | *(varies)* | The call was refused or failed when it was about to be placed. This code covers different situations: read `status`. See [Code 250](#code-250). |
 | `260` | `error audio file` | Audio queue insertion failed. |
 | `290` | `Inform agent ID` / `Agent is not valid` | `type=100` requires `dtmfini=<ccba_id>` valid for the account. |
 | `301` | `Sms no action` | SMS follow-up requested without `sms_action`. |
@@ -508,6 +512,35 @@ In addition to the [global authentication codes](../errors.md), `MakeTTSCall` ma
 | `304` | `Invalid sms_action` | `sms_action` is not in `[ok, nae, oknae, dtmf1]`. |
 | `305` | `Sms text 160 characters` | `sms_text` longer than 160 characters. |
 | `500` | `internal error` | The voice list could not be read (temporary failure). The call is not placed; repeat the request. |
+
+### When to repeat a request
+
+Every refusal above comes with HTTP 400, so the HTTP status alone does not tell whether repeating helps. Use `status_code`:
+
+| Code | What to do |
+| --- | --- |
+| `201`–`210`, `290`, `301`–`305` | Fix the request first. The same request will be refused again. |
+| `220` | Do not repeat: this `ctid` was already used. |
+| `230` | Send it again when the calling-time window opens. |
+| `244` | Wait until the `httpdup` window ends (10 seconds by default). |
+| `250` | Depends on `status`: see the table below. |
+| `260`, `500` | Temporary failure. Repeat after a minute. |
+
+### Code 250
+
+| `status` | Meaning | Repeat? |
+| --- | --- | --- |
+| `BK_PROCON` | The number is on the Procon do-not-call list. | **No.** Remove the number from your queue. |
+| `BK_CLI` | The number is on the block list of your account. | **No**, while it is on the list. |
+| `No credit …` | The account, or its reseller, has no balance. No call goes out until credit is added. | **No.** Add credit first. |
+| `CA` | The limit of calls to the same number was reached (`numlim` or `audiolim`). | **No.** |
+| `Account under review: …` | New account under review: it can only call the mobile number of the person who opened it. | **No**, until the account is released. |
+| `no destination 2` / `error destination 2` | `type=2` or `type=3` without a valid `dest2`. | **No.** Fix `dest2`. |
+| `No Channel Free …` | No line is available for this destination right now. | **Yes**, after a minute or more. |
+| `Erro Timeout` | The confirmation did not arrive in time. **The call may have been placed.** | **Check first:** look for the call by `ctid` with [`GetCallStatus`](GetCallStatus.md). Repeating without checking can call the person twice. |
+| Any other text | Failure while placing the call. | Check by `ctid`, as above, and repeat once. If it goes on, contact support. |
+
+Trim `status` and compare only its beginning: some messages start with a space or carry extra details at the end. Always send a unique `ctid` in each request, because these responses come with `cd_id` equal to `0`.
 
 ## Notes
 

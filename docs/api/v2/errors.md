@@ -70,7 +70,7 @@ These come from individual endpoints. The exact set of codes varies — see each
 | `240` | `Mobile is not valid` | Phone number failed the Brazilian mobile-format check (`setbrasil=1`). |
 | `244` | `http duplicidade` / `http duplicity` | A request with the same destination was sent within the `httpdup` window. |
 | `245` | `night limit` | The customer's nightly SMS cap (22:00–06:00) was reached. |
-| `250` | `no credit` / `error sending` | Customer balance insufficient, or the upstream provider returned a hard error. |
+| `250` | `no credit` / `error sending` | Customer balance insufficient, or the upstream provider returned a hard error. In `MakeTTSCall` it also covers other refusals, such as `BK_PROCON` (do-not-call list): see [Code 250](voice/MakeTTSCall.md#code-250). |
 | `255` | `no sms tarif` | No SMS tariff configured for the destination. |
 | `260` | `number blocked by list` / `error audio file` | Destination is on the customer block list, or audio file insertion failed. |
 | `270` | `Blocked text` | SMS content was rejected by the Velip text filter (bank-name impersonation). |

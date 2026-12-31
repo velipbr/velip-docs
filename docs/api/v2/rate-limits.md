@@ -47,7 +47,7 @@ Send endpoints check `cdcs_saldo > cdcs_saldo_limite` before issuing the message
 
 ### Block lists
 
-Each customer maintains a destination block list (`cd_bloqueados_cli`). Sends to a blocked destination return code `260` (`number blocked by list`).
+Each customer maintains a destination block list (`cd_bloqueados_cli`). Sends to a blocked destination return code `260` (`number blocked by list`). In [`MakeTTSCall`](voice/MakeTTSCall.md#code-250) the code is `250`, with status `BK_CLI`.
 
 ### Per-call regional / holiday block
 
