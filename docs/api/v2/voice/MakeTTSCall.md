@@ -327,14 +327,11 @@ In calls with a second leg, the end-of-call callback carries one set of fields p
 
 ##### Callbacks of a call
 
-The API response confirms that the call was **accepted**, not that it was answered. The result of the call (`cd_called_status`) comes in the end-of-call callback. Without a callback, query it with [`GetCallStatus`](GetCallStatus.md), where the field is `cd_status`. The former `answer` parameter was removed on 2027-01-01: it is ignored if sent.
+The API response confirms that the call was **accepted**, not that it was answered. The result comes in the end-of-call callback: `cd_called_status`, and the time the destination answered in `cd_time_start` (valid when `cd_called_status` is `OK`). Without a callback, query it with [`GetCallStatus`](GetCallStatus.md), where the field is `cd_status`.
 
-A call can notify two addresses, and setting both does not conflict:
+The callback goes to the call's `rurl` when sent; otherwise to the account's **Return URL** (panel, webhook settings). Never both. It is sent once per call, when it ends, with the full result (including `ctid`), and uses the account's HTTP method, data format, authentication and headers.
 
-| Callback | Where it goes | When |
-| --- | --- | --- |
-| End of call | The call's `rurl` when sent; otherwise the account's **Return URL** (panel, webhook settings). Never both. | Once per call, when it ends, with the full result (including `ctid`). Uses the account's HTTP method, data format, authentication and headers. |
-| During the call | The account's **Answered URL**, when set, whether or not `rurl` was sent. | On events of the call: `callstart` (destination answered), `recstart` / `recend` (recording) and `digit` (key pressed). Fields `cd_id` (with the table prefix, e.g. `u_76178479`; the number after `_` is the `cd_id` of the end-of-call callback), `ctid`, `event` and `audiourl`. With `POST`, the body follows the **Answered URL format** option in the panel: *Same as data format* (JSON, XML, or form for VAR), *JSON*, or *Form* (`multipart/form-data`). With `GET`, the fields go in the query string. Sent with the account's authentication (user and password) and extra headers, like the end-of-call callback. |
+There is no callback during the call. The former `answer` parameter and the account's **Answered URL** (`callstart`, `recstart`, `recend` and `digit` events) were removed on 2027-01-01. The parameter is ignored if sent.
 
 With `repeat`, each attempt is a call of its own: it gets a new `cd_id`, keeps the same `ctid`, and sends its own end-of-call callback (also for attempts not answered).
 
