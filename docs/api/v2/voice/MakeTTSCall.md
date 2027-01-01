@@ -275,11 +275,6 @@ Maximum ring duration in seconds.
 Maximum conversation time in seconds. In calls with a second leg (`type=2` / `type=3`) it counts from the moment `dest2` answers and applies to both legs; before that, the platform waits about 30 seconds for `dest2` to answer. When omitted (or `0`), 900 seconds (15 minutes). There is no upper limit.
 
 
-#### `answer` — type: *integer*
-
-Seconds before considering the call answered when no media is detected.
-
-
 ## SMS follow-up after the call
 
 The endpoint can trigger an SMS based on the call outcome:
@@ -331,6 +326,8 @@ In calls with a second leg, the end-of-call callback carries one set of fields p
 | `cd_value` | Total charged: first leg + second leg. With a WebRTC softphone as `dest`, the first leg (VoIP) has zero rate, so `cd_value` is the cost of the call to `dest2`. |
 
 ##### Callbacks of a call
+
+The API response confirms that the call was **accepted**, not that it was answered. The result of the call (`cd_called_status`) comes in the end-of-call callback. Without a callback, query it with [`GetCallStatus`](GetCallStatus.md), where the field is `cd_status`. The former `answer` parameter was removed on 2027-01-01: it is ignored if sent.
 
 A call can notify two addresses, and setting both does not conflict:
 
