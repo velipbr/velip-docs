@@ -8,6 +8,8 @@
 - A **30-character Bearer token** with MCP permissions configured (see [Authentication](authentication.md) and [Permissions](permissions.md)).
 - At least the `sms` channel enabled on your token for this walkthrough.
 
+> To use Velip from Claude, ChatGPT or Cursor without a token, go to [Connect by signing in](sign-in.md). This walkthrough uses a token created in the panel.
+
 ## Step 1 — Health check
 
 No authentication required:

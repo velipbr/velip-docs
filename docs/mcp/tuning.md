@@ -17,6 +17,8 @@ A token of one address is refused by the other (`401`).
 1. In your client, add a custom connector (remote MCP server) with the URL `https://vox20.velip.com.br/mcpserver/tuning`.
 2. Sign in with your Velip user, choose the access level and type the code sent to your e-mail. There is no token to copy.
 
+An AI platform other than Claude, ChatGPT, Cursor, Antigravity or an application on your computer must be allowed first: see [Other AI platforms](sign-in.md#other-ai-platforms).
+
 Who can connect: users allowed to create or edit agents, in an account with the APIs enabled. The page **Ai Tuning** of the panel shows the same steps under *Connect an AI*.
 
 ## Access levels
@@ -27,7 +29,7 @@ Who can connect: users allowed to create or edit agents, in an account with the 
 | Read and record | The same, plus records: problems, evidence, tests, numbers and proposals |
 | Read, record and adjust the flow | The same, plus changing and testing a **copy** of the flow of a FastFlow agent |
 
-The last level is never preselected and is only offered to known applications. Change or remove the access at any time in **Integrations > MCP Server**.
+The last level is never preselected and is only offered to Claude, ChatGPT and applications installed on your computer. Change or remove the access at any time in **Integrations > MCP Server**.
 
 ## Who decides
 

@@ -8,6 +8,7 @@ The Velip MCP server exposes Velip APIs (SMS, voice, WhatsApp, email, campaigns)
 | --- | --- |
 | Overview | [overview.md](overview.md) |
 | Getting started | [getting-started.md](getting-started.md) |
+| Connect by signing in (Claude, ChatGPT, Cursor, other platforms) | [sign-in.md](sign-in.md) |
 | Authentication | [authentication.md](authentication.md) |
 | Permissions | [permissions.md](permissions.md) |
 | Velip AI Tuning (AI agents, separate connection) | [tuning.md](tuning.md) |

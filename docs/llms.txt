@@ -92,6 +92,7 @@ Essentials for every REST request:
 - [MCP index](https://raw.githubusercontent.com/velipbr/velip-docs/main/docs/mcp/README.md): the MCP server at `https://vox20.velip.com.br/mcpserver/velip` and its pages.
 - [MCP overview](https://raw.githubusercontent.com/velipbr/velip-docs/main/docs/mcp/overview.md): what the server exposes and how it relates to the REST API.
 - [MCP getting started](https://raw.githubusercontent.com/velipbr/velip-docs/main/docs/mcp/getting-started.md): token, connectivity check, first SMS.
+- [Connect by signing in](https://raw.githubusercontent.com/velipbr/velip-docs/main/docs/mcp/sign-in.md): connect Claude, ChatGPT, Cursor or another AI platform with the Velip login; how an account allows the return address (redirect URI) of another platform; OAuth details for MCP client developers.
 - [MCP authentication](https://raw.githubusercontent.com/velipbr/velip-docs/main/docs/mcp/authentication.md): Bearer tokens and their relation to the REST token.
 - [MCP permissions](https://raw.githubusercontent.com/velipbr/velip-docs/main/docs/mcp/permissions.md): channel access per token and tool filtering.
 - [Velip AI Tuning](https://raw.githubusercontent.com/velipbr/velip-docs/main/docs/mcp/tuning.md): separate MCP connection at `https://vox20.velip.com.br/mcpserver/tuning` to read, record and adjust AI agents.

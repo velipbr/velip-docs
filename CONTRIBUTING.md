@@ -47,7 +47,7 @@ docs/
     messenger/ instagram/ email/ credit/ auth-token/
   mcp/
     README.md                  # MCP section index
-    overview.md, getting-started.md, authentication.md, permissions.md
+    overview.md, getting-started.md, sign-in.md, authentication.md, permissions.md, tuning.md
     clients/                   # Cursor, Claude, curl, custom client
     tools/                     # one page per MCP tool
     fastflow-agent/            # skill for AI agents (SKILL.md + reference/)

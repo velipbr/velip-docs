@@ -4,6 +4,8 @@
 
 Claude Desktop supports MCP servers through configuration in its app settings.
 
+> You can also connect without a token: see [Connect by signing in](../sign-in.md).
+
 ## Configuration
 
 Edit the Claude Desktop config file:

@@ -48,9 +48,10 @@ To tune AI agents (records, tests and changes to the flow of FastFlow agents) th
 ## Next steps
 
 1. [Getting started](getting-started.md) — token, first `tools/list`, first `send_sms`
-2. [Authentication](authentication.md) — how tokens work
-3. [Permissions](permissions.md) — enable SMS, telephony, WhatsApp, Gmail per token
-4. [Connect Cursor](clients/cursor.md) or [Claude Desktop](clients/claude-desktop.md)
+2. [Connect by signing in](sign-in.md) — Claude, ChatGPT, Cursor and other AI platforms, without a token
+3. [Authentication](authentication.md) — how tokens work
+4. [Permissions](permissions.md) — enable SMS, telephony, WhatsApp, Gmail per token
+5. [Connect Cursor](clients/cursor.md) or [Claude Desktop](clients/claude-desktop.md)
 
 ## REST equivalent
 

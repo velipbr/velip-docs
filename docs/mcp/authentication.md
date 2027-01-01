@@ -8,6 +8,11 @@ Every MCP request (except the health check) must include an `Authorization` head
 Authorization: Bearer YOUR_TOKEN_30_CHARS
 ```
 
+There are two ways to get one:
+
+- **By signing in:** the client opens the Velip login and receives the token by itself. See [Connect by signing in](sign-in.md).
+- **Created in the panel:** you create it in **Integrations > MCP Server** and paste it in the client. The rest of this page is about this one.
+
 ## Token format
 
 - **Length:** 30 characters total
@@ -59,5 +64,6 @@ Failed authentication attempts share the same brute-force and blacklist policies
 
 ## Next
 
+- [Connect by signing in](sign-in.md) — no token to copy
 - [Permissions](permissions.md) — configure `cdpsid_mcp_apis`
 - [Getting started](getting-started.md) — first authenticated call

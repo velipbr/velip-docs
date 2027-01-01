@@ -2,6 +2,8 @@
 
 *Add the Velip MCP server to Cursor and use Velip tools from the AI chat.*
 
+> You can also connect without a token: see [Connect by signing in](../sign-in.md).
+
 ## Configuration
 
 Edit your Cursor MCP configuration file:

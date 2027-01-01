@@ -12,6 +12,8 @@ The Velip MCP server implements the [Model Context Protocol](https://modelcontex
 | Auth | `Authorization: Bearer <30-char-token>` |
 | Protocol | JSON-RPC 2.0 (`tools/list`, `tools/call`, …) |
 
+To let your users sign in instead of pasting a token, see [For developers of MCP clients](../sign-in.md#for-developers-of-mcp-clients). If your platform returns to an `https` address, each account allows it first in [Other AI platforms](../sign-in.md#other-ai-platforms).
+
 ## Official resources
 
 - [MCP specification](https://modelcontextprotocol.io/specification/)
@@ -34,6 +36,7 @@ If your stack does not support MCP yet, use the [REST API v2](../../api/v2/READM
 
 ## Related
 
+- [Connect by signing in](../sign-in.md)
 - [Overview](../overview.md)
 - [curl examples](curl.md)
 - [Permissions](../permissions.md)
